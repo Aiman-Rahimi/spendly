@@ -1,0 +1,185 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Kind {
+  EXPENSE
+  INCOME
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String
+  passwordHash String   @map("password_hash")
+  /// ISO 4217 code. Every total is shown in this currency.
+  currency     String   @default("MYR")
+  /// Day of the month the user's budget period starts, for people paid on the 25th.
+  monthStart   Int      @default(1) @map("month_start")
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  categories   Category[]
+  transactions Transaction[]
+  recurring    Recurring[]
+  budgets      Budget[]
+  goals        Goal[]
+  rules        MerchantRule[]
+
+  @@map("users")
+}
+
+model Category {
+  id     String @id @default(cuid())
+  userId String @map("user_id")
+  /// Stable key for built-in categories (food, transport...). Null for ones the user made.
+  key    String?
+  name   String
+  kind   Kind
+  icon   String
+  color  String
+
+  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  transactions Transaction[]
+  recurring    Recurring[]
+  budget       Budget?
+  rules        MerchantRule[]
+
+  @@unique([userId, kind, name])
+  @@index([userId])
+  @@map("categories")
+}
+
+model Transaction {
+  id          String   @id @default(cuid())
+  userId      String   @map("user_id")
+  kind        Kind
+  /// What was typed, in the currency it was paid in.
+  amount      Decimal  @db.Decimal(14, 2)
+  currency    String
+  /// The same amount in the user's currency, fixed at the rate on the day.
+  amountBase  Decimal  @map("amount_base") @db.Decimal(14, 2)
+  rate        Decimal  @db.Decimal(18, 8)
+  categoryId  String   @map("category_id")
+  note        String
+  date        DateTime @db.Date
+  recurringId String?  @map("recurring_id")
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  category  Category   @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  recurring Recurring? @relation(fields: [recurringId], references: [id], onDelete: SetNull)
+
+  @@index([userId, date])
+  @@index([userId, categoryId, date])
+  /// A bill is posted at most once per day, even if two requests race.
+  @@unique([recurringId, date])
+  @@map("transactions")
+}
+
+/// Fixed bills and regular income: rent, salary, Netflix.
+model Recurring {
+  id         String    @id @default(cuid())
+  userId     String    @map("user_id")
+  kind       Kind
+  name       String
+  amount     Decimal   @db.Decimal(14, 2)
+  currency   String
+  categoryId String    @map("category_id")
+  dayOfMonth Int       @map("day_of_month")
+  active     Boolean   @default(true)
+  startedOn  DateTime  @map("started_on") @db.Date
+  /// Last due date already turned into a transaction. Deleting that transaction does not bring it back.
+  postedUntil DateTime? @map("posted_until") @db.Date
+  createdAt  DateTime  @default(now()) @map("created_at")
+
+  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  category     Category      @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  transactions Transaction[]
+
+  @@index([userId])
+  @@map("recurring")
+}
+
+/// A monthly limit for one expense category, in the user's currency.
+model Budget {
+  id         String  @id @default(cuid())
+  userId     String  @map("user_id")
+  categoryId String  @unique @map("category_id")
+  amount     Decimal @db.Decimal(14, 2)
+
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  category Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("budgets")
+}
+
+model Goal {
+  id        String    @id @default(cuid())
+  userId    String    @map("user_id")
+  name      String
+  target    Decimal   @db.Decimal(14, 2)
+  deadline  DateTime? @db.Date
+  color     String
+  icon      String
+  createdAt DateTime  @default(now()) @map("created_at")
+
+  user     User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  deposits GoalDeposit[]
+
+  @@index([userId])
+  @@map("goals")
+}
+
+model GoalDeposit {
+  id     String   @id @default(cuid())
+  goalId String   @map("goal_id")
+  amount Decimal  @db.Decimal(14, 2)
+  date   DateTime @db.Date
+
+  goal Goal @relation(fields: [goalId], references: [id], onDelete: Cascade)
+
+  @@index([goalId])
+  @@map("goal_deposits")
+}
+
+/// Learned from the user: when a note contains this word, use this category.
+model MerchantRule {
+  id         String   @id @default(cuid())
+  userId     String   @map("user_id")
+  keyword    String
+  categoryId String   @map("category_id")
+  hits       Int      @default(1)
+  updatedAt  DateTime @updatedAt @map("updated_at")
+
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  category Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, keyword])
+  @@map("merchant_rules")
+}
+
+/// Daily reference rates (European Central Bank, via the free Frankfurter API), base EUR.
+model FxRate {
+  date   DateTime @db.Date
+  quote  String
+  rate   Decimal  @db.Decimal(18, 8)
+  source String   @default("ecb")
+
+  @@id([date, quote])
+  @@map("fx_rates")
+}
+
+model RateHit {
+  id        String   @id @default(cuid())
+  key       String
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@index([key, createdAt])
+  @@map("rate_hits")
+}
