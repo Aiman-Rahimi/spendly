@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, CircleHelp, Repeat } from "lucide-react";
 import { useI18n } from "./I18nProvider";
-import { CatIcon, Icon } from "./Icon";
+import { Monogram } from "./Icon";
 import { Ticker } from "./motion";
 import { useApp } from "./AppShell";
 import { QuickAdd } from "./QuickAdd";
@@ -40,9 +40,6 @@ export function Help({ text }: { text: string }) {
 export function InsightCard({ x, i = 0 }: { x: Insight; i?: number }) {
   const inner = (
     <>
-      <span className={`ins-ic ins-${x.tone}`}>
-        <Icon name={x.icon} size={16} />
-      </span>
       <span className="ins-text">
         <b>{x.title}</b>
         <small>{x.body}</small>
@@ -50,13 +47,13 @@ export function InsightCard({ x, i = 0 }: { x: Insight; i?: number }) {
       {x.href && <ArrowRight className="ins-go" size={15} aria-hidden />}
     </>
   );
-  const style = { ["--d" as string]: `${i * 70}ms`, ...(x.color && { ["--tint" as string]: x.color }) };
+  const style = { ["--d" as string]: `${i * 70}ms` };
   return x.href ? (
-    <Link href={x.href} className={`ins ins-tone-${x.tone}`} style={style} data-reveal>
+    <Link href={x.href} className="ins" style={style} data-reveal>
       {inner}
     </Link>
   ) : (
-    <div className={`ins ins-tone-${x.tone}`} style={style} data-reveal>
+    <div className="ins" style={style} data-reveal>
       {inner}
     </div>
   );
@@ -70,7 +67,7 @@ export function TxLine({ tx, onClick, fresh }: { tx: SerialTx; onClick?: () => v
   const Tag = onClick ? "button" : "div";
   return (
     <Tag type={onClick ? "button" : undefined} className={`txl${fresh ? " fresh" : ""}`} onClick={onClick}>
-      {c && <CatIcon icon={c.icon} color={c.color} size={34} />}
+      <Monogram name={tx.note || (c ? speak.cat(c) : "")} color={c?.color} />
       <span className="txl-main">
         <b>{tx.note || (c ? speak.cat(c) : "")}</b>
         <small>

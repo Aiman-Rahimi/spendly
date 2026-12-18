@@ -1,4 +1,4 @@
-/* Spendly: warm neutral paper, one blue accent, Inter for words, Plex Mono for money. */
+/* Spendly: warm neutral paper, one blue accent, Inter throughout with tabular figures for money. */
 :root {
   --bg: #ffffff;
   --bg-2: #f7f7f5;
@@ -170,17 +170,18 @@ p {
   top: 12px;
 }
 
+/* The quieter half of a headline. */
 .serif {
-  font-family: var(--font-serif), Georgia, serif;
-  font-weight: 400;
-  font-style: italic;
-  letter-spacing: -0.01em;
+  color: var(--ink-3);
 }
-.mono,
+.mono {
+  font-family: ui-monospace, "SF Mono", Consolas, monospace;
+  letter-spacing: 0;
+}
 .num {
-  font-family: var(--font-mono), ui-monospace, monospace;
   font-variant-numeric: tabular-nums;
-  letter-spacing: -0.02em;
+  font-feature-settings: "tnum", "cv11";
+  letter-spacing: -0.01em;
 }
 .muted {
   color: var(--ink-2);
@@ -329,7 +330,7 @@ p {
   border: 1px solid var(--line-2);
   border-bottom-width: 2px;
   font-size: 11px;
-  font-family: var(--font-mono), monospace;
+  font-family: ui-monospace, "SF Mono", Consolas, monospace;
   color: var(--ink-2);
   background: var(--card);
 }

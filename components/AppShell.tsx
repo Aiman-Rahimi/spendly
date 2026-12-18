@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { signOut } from "next-auth/react";
 import {
-  LayoutDashboard, ListOrdered, Gauge, CalendarClock, Target, Sparkles, MessageCircle, Settings, LogOut, Plus, Search, Moon, Sun, Languages, X,
+  LayoutDashboard, ListOrdered, Gauge, CalendarClock, Target, Lightbulb, MessageCircle, Settings, LogOut, Plus, Search, Moon, Sun, Languages, X,
 } from "lucide-react";
 import { useI18n } from "./I18nProvider";
 import { Logo } from "./Logo";
@@ -37,7 +37,7 @@ export const NAV: { href: string; key: Key; icon: typeof LayoutDashboard }[] = [
   { href: "/budgets", key: "nav.budgets", icon: Gauge },
   { href: "/bills", key: "nav.bills", icon: CalendarClock },
   { href: "/goals", key: "nav.goals", icon: Target },
-  { href: "/insights", key: "nav.insights", icon: Sparkles },
+  { href: "/insights", key: "nav.insights", icon: Lightbulb },
   { href: "/assistant", key: "nav.assistant", icon: MessageCircle },
 ];
 
@@ -126,7 +126,7 @@ export function AppShell({
       <div className="shell">
         <aside className="side" aria-label="Spendly">
           <div className="side-top">
-            <Logo href="/dashboard" sub={t("app.tagline")} />
+            <Logo href="/dashboard" />
           </div>
           <button type="button" className="side-search" onClick={() => setPalette(true)}>
             <Search size={15} aria-hidden />
@@ -149,7 +149,6 @@ export function AppShell({
           </nav>
           <button type="button" className="btn btn-primary side-add" onClick={() => setAdding("")}>
             <Plus aria-hidden /> {t("quick.title")}
-            <span className="kbd kbd-on-accent">N</span>
           </button>
           <div className="side-bottom">
             <div className="side-tools">

@@ -153,7 +153,7 @@ function BudgetCard({ r, pace, i }: { r: Row; pace: number; i: number }) {
   return (
     <article className={`card budget-card state-${state}`} data-reveal style={{ ["--d" as string]: `${i * 60}ms` }}>
       <div className="budget-top">
-        <CatIcon icon={c.icon} color={c.color} size={36} />
+        <CatIcon color={c.color} />
         <div className="budget-name">
           <b>{speak.cat(c)}</b>
           <span className={`badge ${badge}`}>{t(`budgets.state.${state}` as Key)}</span>

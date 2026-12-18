@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { CornerDownLeft, Languages, Moon, Plus, Search, Settings, Sparkles } from "lucide-react";
+import { CornerDownLeft, Languages, MessageCircle, Moon, Plus, Search, Settings } from "lucide-react";
 import { NAV, useApp } from "./AppShell";
 import { useI18n } from "./I18nProvider";
 import { parseQuickAdd } from "@/lib/parse";
@@ -44,7 +44,7 @@ export function CommandPalette({ onClose, onAdd, onTheme, onLang }: { onClose: (
         label: t("palette.addTx", { text: q.trim() }),
         hint: `${formatMoney(p.amount, p.currency, locale)}${c ? ` · ${speak.cat(c)}` : ""}`,
         group: t("palette.actions"),
-        icon: <Sparkles size={16} />,
+        icon: <Plus size={16} />,
         run: () => onAdd(q.trim()),
       });
     } else if (needle && needle.length > 3 && /\?|berapa|how|can i|mampu|where|bila|what/.test(needle)) {
@@ -52,7 +52,7 @@ export function CommandPalette({ onClose, onAdd, onTheme, onLang }: { onClose: (
         id: "ask",
         label: `${t("nav.assistant")}: “${q.trim()}”`,
         group: t("palette.actions"),
-        icon: <Sparkles size={16} />,
+        icon: <MessageCircle size={16} />,
         run: () => {
           router.push(`/assistant?q=${encodeURIComponent(q.trim())}`);
           onClose();

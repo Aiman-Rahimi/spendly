@@ -17,21 +17,19 @@ export async function AuthShell({ children }: { children: React.ReactNode }) {
     <div className="auth">
       <div className="auth-left">
         <div className="auth-top">
-          <Logo href="/" sub={t("app.tagline")} />
+          <Logo href="/" />
           <LangSwitch />
         </div>
         <main className="auth-main">{children}</main>
       </div>
       <aside className="auth-side" aria-hidden>
         <div className="auth-side-in">
-          <p className="auth-quote">
-            <span className="serif">{t("auth.side.title")}</span>
-          </p>
+          <p className="auth-quote">{t("auth.side.title")}</p>
           <p className="auth-quote-sub">{t("auth.side.body")}</p>
           <div className="auth-lines">
             {LINES.map(([typed, amt, cat], i) => (
               <div key={typed} className="auth-line" style={{ animationDelay: `${0.3 + i * 0.25}s` }}>
-                <span className="mono">{typed}</span>
+                <span>{typed}</span>
                 <span className="auth-line-res">
                   <small>{t(`cat.${cat}` as Key)}</small>
                   <b className={`num ${amt.startsWith("+") ? "good" : ""}`}>{amt}</b>

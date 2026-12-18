@@ -1,14 +1,13 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { ArrowRight, Check, CodeXml, Globe, Languages, Lock, MessageCircle, Sparkles, TrendingUp, Wand2 } from "lucide-react";
+import { ArrowRight, CodeXml } from "lucide-react";
 import { getLocale, getUser } from "@/lib/server";
 import { makeSpeak } from "@/lib/speak";
-import { KEYWORDS } from "@/lib/categories";
 import { CURRENCIES } from "@/lib/money";
 import { Logo } from "@/components/Logo";
 import { LangSwitch } from "@/components/LangSwitch";
 import { DemoButton } from "@/components/AuthForm";
-import { ChatLoop, Converter, ForecastArt, InsightReel, LiveDemo, Marquee, Stat } from "@/components/Landing";
+import { ChatLoop, Converter, ForecastArt, InsightReel, LiveDemo, Marquee } from "@/components/Landing";
 
 const PHRASES = [
   "kopi o ais 2.80",
@@ -33,7 +32,6 @@ export default async function Home() {
   const locale = await getLocale();
   const s = makeSpeak(locale, "MYR");
   const { t } = s;
-  const words = Object.values(KEYWORDS).reduce((a, m) => a + Object.keys(m).length, 0);
 
   const chat = [
     {
@@ -73,7 +71,7 @@ export default async function Home() {
   return (
     <div className="land">
       <header className="land-nav">
-        <Logo href="/" sub={t("app.tagline")} />
+        <Logo href="/" />
         <nav className="land-links" aria-label="Spendly">
           <a href="#features">{t("landing.nav.features")}</a>
           <a href="#assistant">{t("landing.nav.assistant")}</a>
@@ -92,15 +90,7 @@ export default async function Home() {
 
       <main>
         <section className="hero">
-          <div className="hero-bg" aria-hidden>
-            <span className="hd hd1" />
-            <span className="hd hd2" />
-            <span className="hd hd3" />
-          </div>
           <div className="hero-copy">
-            <p className="eyebrow rise">
-              <Sparkles size={14} aria-hidden /> {t("landing.eyebrow")}
-            </p>
             <h1 className="rise" style={{ animationDelay: "80ms" }}>
               {t("landing.title.a")} <span className="serif hero-accent">{t("landing.title.b")}</span>
             </h1>
@@ -113,14 +103,9 @@ export default async function Home() {
                 {t("landing.start")} <ArrowRight aria-hidden />
               </Link>
             </div>
-            <ul className="hero-ticks rise" style={{ animationDelay: "320ms" }}>
-              <li>
-                <Check size={14} aria-hidden /> {t("landing.demoNote")}
-              </li>
-              <li>
-                <Check size={14} aria-hidden /> {t("landing.hero.badge")}
-              </li>
-            </ul>
+            <p className="hero-note faint rise" style={{ animationDelay: "320ms" }}>
+              {t("landing.demoNote")}
+            </p>
           </div>
           <div className="hero-demo rise" style={{ animationDelay: "200ms" }}>
             <LiveDemo />
@@ -131,21 +116,10 @@ export default async function Home() {
           <Marquee items={PHRASES} />
         </section>
 
-        <section className="stats">
-          <Stat value={CURRENCIES.length} label={t("landing.stats.currencies")} />
-          <Stat value={2} label={t("landing.stats.languages")} />
-          <Stat value={words} suffix="+" label={t("landing.stats.keywords")} />
-          <div className="stat" data-reveal>
-            <span className="stat-num num">{t("landing.free")}</span>
-            <span className="stat-label">{t("landing.stats.cost")}</span>
-          </div>
-        </section>
 
         <section className="feat" id="features">
           <div className="feat-copy" data-reveal>
-            <p className="kicker">
-              <Wand2 size={14} aria-hidden /> {t("landing.f1.kicker")}
-            </p>
+            <p className="kicker">{t("landing.f1.kicker")}</p>
             <h2>{t("landing.f1.title")}</h2>
             <p>{t("landing.f1.body")}</p>
           </div>
@@ -182,9 +156,7 @@ export default async function Home() {
 
         <section className="feat feat-flip">
           <div className="feat-copy" data-reveal>
-            <p className="kicker">
-              <TrendingUp size={14} aria-hidden /> {t("landing.f2.kicker")}
-            </p>
+            <p className="kicker">{t("landing.f2.kicker")}</p>
             <h2>{t("landing.f2.title")}</h2>
             <p>{t("landing.f2.body")}</p>
           </div>
@@ -195,14 +167,10 @@ export default async function Home() {
 
         <section className="feat" id="assistant">
           <div className="feat-copy" data-reveal>
-            <p className="kicker">
-              <MessageCircle size={14} aria-hidden /> {t("landing.f3.kicker")}
-            </p>
+            <p className="kicker">{t("landing.f3.kicker")}</p>
             <h2>{t("landing.f3.title")}</h2>
             <p>{t("landing.f3.body")}</p>
-            <p className="feat-note">
-              <Lock size={13} aria-hidden /> {t("ask.privacy")}
-            </p>
+            <p className="feat-note">{t("ask.privacy")}</p>
           </div>
           <div className="feat-art" data-reveal style={{ ["--d" as string]: "120ms" }}>
             <ChatLoop script={chat} />
@@ -211,18 +179,10 @@ export default async function Home() {
 
         <section className="feat feat-flip" id="currencies">
           <div className="feat-copy" data-reveal>
-            <p className="kicker">
-              <Globe size={14} aria-hidden /> {t("landing.f4.kicker")}
-            </p>
+            <p className="kicker">{t("landing.f4.kicker")}</p>
             <h2>{t("landing.f4.title")}</h2>
             <p>{t("landing.f4.body")}</p>
-            <div className="flags">
-              {CURRENCIES.map((c) => (
-                <span key={c.code} className="chip">
-                  <b className="num">{c.symbol}</b> {c.code}
-                </span>
-              ))}
-            </div>
+            <p className="feat-note">{CURRENCIES.map((c) => c.code).join("  ·  ")}</p>
           </div>
           <div className="feat-art" data-reveal style={{ ["--d" as string]: "120ms" }}>
             <Converter />
@@ -231,14 +191,10 @@ export default async function Home() {
 
         <section className="feat">
           <div className="feat-copy" data-reveal>
-            <p className="kicker">
-              <Sparkles size={14} aria-hidden /> {t("landing.f5.kicker")}
-            </p>
+            <p className="kicker">{t("landing.f5.kicker")}</p>
             <h2>{t("landing.f5.title")}</h2>
             <p>{t("landing.f5.body")}</p>
-            <p className="feat-note">
-              <Languages size={13} aria-hidden /> English · Bahasa Melayu
-            </p>
+            <p className="feat-note">English · Bahasa Melayu</p>
           </div>
           <div className="feat-art" data-reveal style={{ ["--d" as string]: "120ms" }}>
             <InsightReel items={reel} />
@@ -246,10 +202,7 @@ export default async function Home() {
         </section>
 
         <section className="cta" data-reveal>
-          <div className="cta-mark" aria-hidden />
-          <h2>
-            <span className="serif">{t("landing.cta.title")}</span>
-          </h2>
+          <h2>{t("landing.cta.title")}</h2>
           <p>{t("landing.cta.body")}</p>
           <div className="hero-cta">
             <DemoButton className="btn btn-primary btn-lg" label={t("landing.demo")} />

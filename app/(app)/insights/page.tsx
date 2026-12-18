@@ -52,7 +52,7 @@ export default async function Insights() {
 
       <section className="card card-pad story rise" style={{ animationDelay: "60ms" }}>
         <h2 className="story-title">
-          <span className="serif">{t("ins.story", { month: formatMonth(p.label, locale, false) })}</span>
+          {t("ins.story", { month: formatMonth(p.label, locale, false) })}
         </h2>
         <div className="story-grid">
           <div className="story-stat">
@@ -94,7 +94,7 @@ export default async function Insights() {
         <section className="card card-pad" data-reveal>
           <div className="card-head">
             <h2 className="card-title">
-              <Sparkles aria-hidden /> {t("dash.insights.title")}
+              {t("dash.insights.title")}
             </h2>
             <span className="badge accent">{all.length}</span>
           </div>

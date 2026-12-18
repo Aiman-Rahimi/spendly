@@ -106,10 +106,11 @@ export function CategoryBars({ rows, total }: { rows: CatRow[]; total: number })
           return (
             <li key={r.id} onMouseEnter={() => setHover(r.id)} onMouseLeave={() => setHover(null)} className={hover && hover !== r.id ? "dim" : ""}>
               <a href={r.href}>
-                <CatIcon icon={r.icon} color={r.color} size={30} />
                 <span className="catbars-main">
                   <span className="catbars-top">
-                    <span className="catbars-label">{r.label}</span>
+                    <span className="catbars-label">
+                      <CatIcon color={r.color} /> {r.label}
+                    </span>
                     <span className="num">{formatMoney(r.value, currency, locale)}</span>
                   </span>
                   <span className="catbars-track">

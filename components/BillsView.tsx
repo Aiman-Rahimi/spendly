@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Pause, Play, Plus, Repeat, Trash2, X } from "lucide-react";
 import { useApp } from "./AppShell";
 import { useI18n } from "./I18nProvider";
-import { CatIcon } from "./Icon";
+import { Monogram } from "./Icon";
 import { deleteBill, saveBill, toggleBill } from "@/app/actions";
 import { addDays, formatDay, fromYmd } from "@/lib/dates";
 import { CURRENCIES, formatMoney, sum } from "@/lib/money";
@@ -58,7 +58,7 @@ export function BillsView({ bills, found, periodStart, periodDays }: { bills: B[
             return (
               <li key={b.id} className={`${b.active ? "" : "paused"}${hoverDay !== null && days[hoverDay]?.due.some((x) => x.id === b.id) ? " lit" : ""}`}>
                 <button type="button" className="bill-main" onClick={() => setDraft({ id: b.id, kind: b.kind, name: b.name, amount: b.original, currency: b.currency, categoryId: b.categoryId, dayOfMonth: b.dayOfMonth })}>
-                  <CatIcon icon={c.icon} color={c.color} size={36} />
+                  <Monogram name={b.name} color={c.color} />
                   <span className="bill-text">
                     <b>{b.name}</b>
                     <small className="faint">
@@ -139,7 +139,7 @@ export function BillsView({ bills, found, periodStart, periodDays }: { bills: B[
         <section className="card card-pad found" data-reveal>
           <div className="card-head">
             <h2 className="card-title">
-              <Repeat aria-hidden /> {t("bills.found.title")}
+              {t("bills.found.title")}
             </h2>
           </div>
           <div className="found-list">
@@ -147,7 +147,7 @@ export function BillsView({ bills, found, periodStart, periodDays }: { bills: B[
               const c = cats.find((x) => x.id === f.categoryId)!;
               return (
                 <div key={f.key} className="found-item">
-                  <CatIcon icon={c.icon} color={c.color} size={34} />
+                  <Monogram name={f.note} color={c.color} />
                   <span className="bill-text">
                     <b>{f.note}</b>
                     <small className="faint">{t("bills.found.body", { n: f.months })}</small>

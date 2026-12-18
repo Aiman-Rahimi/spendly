@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
-import { ArrowDownLeft, ArrowUpRight, CalendarDays, CornerDownLeft, Repeat, Sparkles, X } from "lucide-react";
+import { ArrowDownLeft, ArrowUpRight, CalendarDays, CornerDownLeft, Plus, Repeat, X } from "lucide-react";
 import { useApp } from "./AppShell";
 import { useI18n } from "./I18nProvider";
 import { CatIcon } from "./Icon";
@@ -106,7 +106,7 @@ export function QuickAdd({ modal, initial = "", onClose }: { modal?: boolean; in
           void save();
         }}
       >
-        <Sparkles className="qa-spark" size={18} aria-hidden />
+        <Plus className="qa-spark" size={18} aria-hidden />
         <div className="qa-field">
           <div className="qa-mirror" ref={mirror} aria-hidden>
             <Highlight text={text} spans={parsed.spans} />

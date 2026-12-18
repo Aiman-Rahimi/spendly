@@ -201,7 +201,7 @@ export function insights(l: Ledger, s: Speak): Insight[] {
       out.push({
         id: "saving",
         tone: "good",
-        icon: "sparkles",
+        icon: "tag",
         title: s.t("ins.saving.title", { pct: s.pct(sm.savingsRate) }),
         body: s.t("ins.saving.body", { amt: s.money(sm.projected) }),
         score: 40,

@@ -1,8 +1,8 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowDownLeft, ArrowUpRight, CalendarDays, Pause, Play, Repeat, Sparkles } from "lucide-react";
+import { ArrowDownLeft, ArrowUpRight, CalendarDays, Pause, Play, Plus, Repeat } from "lucide-react";
 import { useI18n } from "./I18nProvider";
-import { CatIcon } from "./Icon";
+import { CatIcon, Monogram } from "./Icon";
 import { Highlight } from "./Highlight";
 import { Ticker, useReducedMotion } from "./motion";
 import { parseQuickAdd } from "@/lib/parse";
@@ -123,11 +123,6 @@ export function LiveDemo() {
       <div className="demo-glow" aria-hidden />
       <div className="demo-card">
         <div className="demo-top">
-          <span className="demo-dots" aria-hidden>
-            <i />
-            <i />
-            <i />
-          </span>
           <span className="faint">{t("landing.try")}</span>
           {auto && !reduced && (
             <button type="button" className="icon-btn demo-pause" onClick={() => setPaused((p) => !p)} aria-label={t(paused ? "common.play" : "common.pause")}>
@@ -143,7 +138,7 @@ export function LiveDemo() {
             if (commit()) setText("");
           }}
         >
-          <Sparkles className="qa-spark" size={18} aria-hidden />
+          <Plus className="qa-spark" size={18} aria-hidden />
           <div className="qa-field">
             <div className="qa-mirror" aria-hidden>
               <Highlight text={text} spans={parsed.spans} />
@@ -177,7 +172,7 @@ export function LiveDemo() {
                 {base !== null && parsed.currency !== "MYR" && <em className="num">≈ {formatMoney(base, "MYR", locale)}</em>}
               </span>
               <span className="pchip" key={meta.key}>
-                <CatIcon icon={meta.icon} color={meta.color} size={22} />
+                <CatIcon color={meta.color} />
                 <span>
                   <small>{t("landing.parsed.category")}</small>
                   <b>{t(`cat.${meta.key}` as Key)}</b>
@@ -222,7 +217,7 @@ export function LiveDemo() {
             const m = catMeta(r.key ?? (r.kind === "INCOME" ? "other_income" : "other"));
             return (
               <li key={r.id} className={r.id === fresh ? "drop" : ""}>
-                <CatIcon icon={m.icon} color={m.color} size={32} />
+                <Monogram name={r.note} color={m.color} size={34} />
                 <span className="txl-main">
                   <b>{r.note}</b>
                   <small>
@@ -253,7 +248,7 @@ export function Marquee({ items }: { items: string[] }) {
   const set = (
     <>
       {items.map((x) => (
-        <span key={x} className="mq-item mono">
+        <span key={x} className="mq-item">
           {x}
         </span>
       ))}
@@ -270,17 +265,6 @@ export function Marquee({ items }: { items: string[] }) {
       <button type="button" className="mq-btn icon-btn" onClick={() => setPaused((p) => !p)} aria-pressed={paused} aria-label={t(paused ? "common.play" : "common.pause")}>
         {paused ? <Play size={14} /> : <Pause size={14} />}
       </button>
-    </div>
-  );
-}
-
-/** Counts up when it scrolls into view. */
-export function Stat({ value, suffix = "", label }: { value: number; suffix?: string; label: string }) {
-  const { locale } = useI18n();
-  return (
-    <div className="stat" data-reveal>
-      <Ticker value={value} duration={1400} className="stat-num num" format={(n) => new Intl.NumberFormat(locale === "ms" ? "ms-MY" : "en-MY").format(Math.round(n)) + suffix} />
-      <span className="stat-label">{label}</span>
     </div>
   );
 }
@@ -487,10 +471,7 @@ export function InsightReel({ items }: { items: { icon: string; tone: "good" | "
   const list = (
     <>
       {items.map((x) => (
-        <div key={x.title} className={`ins ins-tone-${x.tone}`}>
-          <span className={`ins-ic ins-${x.tone}`}>
-            {x.tone === "warn" ? <ArrowUpRight size={16} /> : x.tone === "good" ? <ArrowDownLeft size={16} /> : <Sparkles size={16} />}
-          </span>
+        <div key={x.title} className="ins">
           <span className="ins-text">
             <b>{x.title}</b>
             <small>{x.body}</small>

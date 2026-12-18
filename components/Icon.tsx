@@ -19,11 +19,18 @@ export function Icon({ name, size = 16, className }: { name: string; size?: numb
   return <C size={size} className={className} aria-hidden />;
 }
 
-/** A category's icon on a soft tile of its own colour. */
-export function CatIcon({ icon, color, size = 34 }: { icon: string; color: string; size?: number }) {
+/** A category's colour as a small dot, next to its name. */
+export function CatIcon({ color }: { icon?: string; color: string; size?: number }) {
+  return <span className="cat-dot" style={{ background: color }} aria-hidden />;
+}
+
+/** The first letter of a payee, as a bank app shows a merchant without a logo. The dot is its category. */
+export function Monogram({ name, color, size = 36 }: { name: string; color?: string; size?: number }) {
+  const letter = (name.match(/\p{L}|\p{N}/u)?.[0] ?? "·").toUpperCase();
   return (
-    <span className="cat-icon" style={{ width: size, height: size, color, background: `color-mix(in srgb, ${color} 13%, transparent)` }}>
-      <Icon name={icon} size={Math.round(size * 0.47)} />
+    <span className="mono-av" style={{ width: size, height: size, fontSize: Math.round(size * 0.4) }} aria-hidden>
+      {letter}
+      {color && <i style={{ background: color }} />}
     </span>
   );
 }

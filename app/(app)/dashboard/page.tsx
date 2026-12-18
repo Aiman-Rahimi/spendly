@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, CalendarClock, ChartNoAxesColumn, Gauge, ListOrdered, MessageCircle, Sparkles, Target } from "lucide-react";
+import { ArrowRight, MessageCircle } from "lucide-react";
 import { getApp } from "@/lib/server-data";
 import { budgetStatus, cumulative, currentPeriod, dueSoon, goalEta, heatmap, history, summary } from "@/lib/finance";
 import { insights } from "@/lib/insights";
@@ -8,7 +8,7 @@ import { sum } from "@/lib/money";
 import { serialTx } from "@/lib/data";
 import { CashflowChart, CategoryBars, Heatmap, Ring, Spark, type CatRow } from "@/components/charts";
 import { Greeting, Help, InlineQuickAdd, InsightCard, MoneyTicker, TxLine } from "@/components/bits";
-import { CatIcon, Icon } from "@/components/Icon";
+import { Monogram } from "@/components/Icon";
 
 export const metadata = { title: "Dashboard" };
 
@@ -134,7 +134,7 @@ export default async function Dashboard() {
         <article className="card card-pad card-grow" data-reveal>
           <div className="card-head">
             <h2 className="card-title">
-              <ChartNoAxesColumn aria-hidden /> {t("dash.flow.title")}
+              {t("dash.flow.title")}
             </h2>
             <span className="num faint">{s.money(sm.expense)}</span>
           </div>
@@ -155,7 +155,7 @@ export default async function Dashboard() {
         <article className="card card-pad" data-reveal>
           <div className="card-head">
             <h2 className="card-title">
-              <Sparkles aria-hidden /> {t("dash.insights.title")}
+              {t("dash.insights.title")}
             </h2>
             <Link href="/insights" className="link">
               {t("common.seeAll")} <ArrowRight aria-hidden />
@@ -168,7 +168,7 @@ export default async function Dashboard() {
         <article className="card card-pad" data-reveal style={{ ["--d" as string]: "80ms" }}>
           <div className="card-head">
             <h2 className="card-title">
-              <CalendarClock aria-hidden /> {t("dash.upcoming.title")}
+              {t("dash.upcoming.title")}
             </h2>
             <Link href="/bills" className="link">
               {t("common.seeAll")} <ArrowRight aria-hidden />
@@ -185,7 +185,7 @@ export default async function Dashboard() {
                       <b className="num">{due.getUTCDate()}</b>
                       <small>{formatDay(due, locale, { month: "short" })}</small>
                     </span>
-                    <CatIcon icon={c.icon} color={c.color} size={30} />
+                    <Monogram name={bill.name} color={c.color} size={34} />
                     <span className="tl-main">
                       <b>{bill.name}</b>
                       <small className="faint">{n === 1 ? t("dash.tomorrow") : t("dash.inDays", { n })}</small>
@@ -208,7 +208,7 @@ export default async function Dashboard() {
         <article className="card card-pad" data-reveal>
           <div className="card-head">
             <h2 className="card-title">
-              <Gauge aria-hidden /> {t("dash.budgets.title")}
+              {t("dash.budgets.title")}
             </h2>
             <Link href="/budgets" className="link">
               {t("common.seeAll")} <ArrowRight aria-hidden />
@@ -219,7 +219,7 @@ export default async function Dashboard() {
               {budgets.slice(0, 6).map((b) => (
                 <Link key={b.category.id} href="/budgets" className="mini-budget">
                   <Ring pct={b.pct} pace={monthPct} state={b.state} size={56} stroke={6}>
-                    <Icon name={b.category.icon} size={16} />
+                    <b className="num ring-mini">{Math.round(Math.min(b.pct, 9.99) * 100)}%</b>
                   </Ring>
                   <span>
                     <b>{s.cat(b.category)}</b>
@@ -246,7 +246,7 @@ export default async function Dashboard() {
         <article className="card card-pad" data-reveal>
           <div className="card-head">
             <h2 className="card-title">
-              <ListOrdered aria-hidden /> {t("dash.recent.title")}
+              {t("dash.recent.title")}
             </h2>
             <Link href="/transactions" className="link">
               {t("common.seeAll")} <ArrowRight aria-hidden />
@@ -261,7 +261,7 @@ export default async function Dashboard() {
         <article className="card card-pad" data-reveal style={{ ["--d" as string]: "80ms" }}>
           <div className="card-head">
             <h2 className="card-title">
-              <Target aria-hidden /> {t("dash.goals.title")}
+              {t("dash.goals.title")}
             </h2>
             <Link href="/goals" className="link">
               {t("common.seeAll")} <ArrowRight aria-hidden />

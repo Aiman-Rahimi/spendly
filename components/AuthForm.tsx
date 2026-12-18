@@ -3,7 +3,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { signIn } from "next-auth/react";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { useI18n } from "./I18nProvider";
 import { createDemo, register } from "@/app/actions";
 import { CURRENCIES } from "@/lib/money";
@@ -37,7 +37,7 @@ export function DemoButton({ className = "btn btn-ghost btn-lg", label }: { clas
           }
         }}
       >
-        {busy ? <span className="spinner" /> : <Sparkles aria-hidden />}
+        {busy && <span className="spinner" />}
         {busy ? t("auth.demo.loading") : (label ?? t("auth.demo"))}
       </button>
       {err && (

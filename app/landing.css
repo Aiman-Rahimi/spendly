@@ -66,60 +66,10 @@
     grid-template-columns: 1fr;
   }
 }
-.hero-bg {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: -1;
-}
-.hd {
-  position: absolute;
-  border-radius: 28px;
-  transform: rotate(45deg);
-  border: 1px solid var(--accent-line);
-  animation: float 16s ease-in-out infinite alternate;
-}
-.hd1 {
-  width: 420px;
-  height: 420px;
-  right: -120px;
-  top: -140px;
-}
-.hd2 {
-  width: 120px;
-  height: 120px;
-  left: 6%;
-  bottom: 4%;
-  background: var(--accent-soft);
-  border: 0;
-  animation-duration: 12s;
-}
-.hd3 {
-  width: 54px;
-  height: 54px;
-  left: 46%;
-  top: 8%;
-  background: var(--accent);
-  opacity: 0.12;
-  border: 0;
-  animation-duration: 9s;
-}
-@keyframes float {
-  to {
-    transform: rotate(60deg) translate(14px, -18px);
-  }
-}
-.eyebrow,
 .kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 5px 12px;
-  border-radius: 99px;
-  background: var(--accent-soft);
   color: var(--accent);
   font-weight: 600;
-  font-size: 12.5px;
+  font-size: 14px;
 }
 .hero h1 {
   font-size: clamp(38px, 5.4vw, 66px);
@@ -130,9 +80,6 @@
 }
 .hero-accent {
   display: block;
-  color: var(--accent);
-  font-size: 1.1em;
-  letter-spacing: -0.02em;
 }
 .hero-sub {
   font-size: clamp(15px, 1.4vw, 18px);
@@ -150,23 +97,9 @@
 .hero-cta .form-err {
   flex-basis: 100%;
 }
-.hero-ticks {
-  list-style: none;
-  padding: 0;
-  margin: 20px 0 0;
-  display: grid;
-  gap: 6px;
-  color: var(--ink-2);
+.hero-note {
+  margin-top: 18px;
   font-size: 13px;
-}
-.hero-ticks li {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-}
-.hero-ticks svg {
-  color: var(--good);
-  flex: none;
 }
 
 /* live demo */
@@ -205,25 +138,6 @@
   align-items: center;
   gap: 10px;
   font-size: 12px;
-}
-.demo-dots {
-  display: flex;
-  gap: 5px;
-}
-.demo-dots i {
-  width: 10px;
-  height: 10px;
-  border-radius: 99px;
-  background: var(--line-2);
-}
-.demo-dots i:first-child {
-  background: #ff6159;
-}
-.demo-dots i:nth-child(2) {
-  background: #ffbd2e;
-}
-.demo-dots i:nth-child(3) {
-  background: #28c941;
 }
 .demo-pause {
   margin-left: auto;
@@ -364,17 +278,19 @@
 }
 .mq-set {
   display: flex;
-  gap: 12px;
-  padding-right: 12px;
+  gap: 28px;
+  padding-right: 28px;
 }
 .mq-item {
-  padding: 7px 14px;
-  border-radius: 99px;
-  border: 1px solid var(--line);
-  background: var(--card);
-  font-size: 13px;
-  color: var(--ink-2);
+  padding: 6px 0;
+  font-size: 15px;
+  color: var(--ink-3);
   white-space: nowrap;
+}
+.mq-item::after {
+  content: "/";
+  margin-left: 28px;
+  color: var(--line-2);
 }
 .mq-btn {
   position: absolute;
@@ -392,35 +308,6 @@
   }
 }
 
-/* stats */
-.stats {
-  max-width: 1080px;
-  margin: 0 auto;
-  padding: 56px clamp(16px, 4vw, 48px) 24px;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
-}
-@media (max-width: 720px) {
-  .stats {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-.stat {
-  display: grid;
-  justify-items: center;
-  text-align: center;
-  gap: 4px;
-}
-.stat-num {
-  font-size: clamp(30px, 4vw, 44px);
-  font-weight: 600;
-  color: var(--ink);
-}
-.stat-label {
-  color: var(--ink-2);
-  font-size: 13px;
-}
 
 /* features */
 .feat {
@@ -462,15 +349,6 @@
   align-items: center;
   gap: 8px;
   font-size: 13px !important;
-}
-.flags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 18px;
-}
-.flags .chip b {
-  color: var(--ink);
 }
 
 .parse-art {
@@ -719,35 +597,23 @@ html:not(.js) .fart * {
   max-width: 1100px;
   margin: 24px auto 72px;
   padding: clamp(40px, 6vw, 72px) 24px;
-  border-radius: 28px;
+  border-radius: 20px;
   border: 1px solid var(--line);
-  background:
-    radial-gradient(60% 80% at 50% 0%, var(--accent-soft), transparent 70%),
-    var(--bg-2);
+  background: var(--bg-2);
   text-align: center;
   display: grid;
   justify-items: center;
   gap: 10px;
 }
 .cta h2 {
-  font-size: clamp(32px, 4.4vw, 52px);
-  line-height: 1.05;
+  font-size: clamp(28px, 3.6vw, 44px);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  font-weight: 650;
 }
 .cta p {
   color: var(--ink-2);
   max-width: 50ch;
-}
-.cta-mark {
-  position: absolute;
-  width: 180px;
-  height: 180px;
-  left: -60px;
-  top: -60px;
-  border-radius: 30px;
-  transform: rotate(45deg);
-  background: var(--accent);
-  opacity: 0.08;
-  animation: float 14s ease-in-out infinite alternate;
 }
 .land-foot {
   display: flex;
