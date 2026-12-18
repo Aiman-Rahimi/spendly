@@ -1,6 +1,7 @@
 "use client";
 import { useMemo, useState } from "react";
-import { ChevronLeft, ChevronRight, Download, Plus, Search, Trash2, X } from "lucide-react";
+import Link from "next/link";
+import { ChevronLeft, ChevronRight, Download, Plus, ScanLine, Search, Trash2, X } from "lucide-react";
 import { useApp } from "./AppShell";
 import { useI18n } from "./I18nProvider";
 import { CatIcon } from "./Icon";
@@ -75,6 +76,9 @@ export function TransactionsView({
           <p>{t("tx.count", { n: list.length })}</p>
         </div>
         <div className="page-actions">
+          <Link className="btn btn-ghost" href="/import">
+            <ScanLine aria-hidden /> {t("nav.import")}
+          </Link>
           <a className="btn btn-ghost" href="/api/export">
             <Download aria-hidden /> {t("tx.export")}
           </a>

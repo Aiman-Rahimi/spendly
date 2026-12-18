@@ -2480,3 +2480,459 @@ input[type="range"] {
   background: var(--accent-soft);
   border-color: var(--accent-line);
 }
+
+/* ---------- Import ---------- */
+.qa-scan {
+  flex: none;
+}
+.imp-tabs {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid var(--line);
+  overflow-x: auto;
+}
+.imp-tabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  margin-bottom: -1px;
+  border-bottom: 2px solid transparent;
+  color: var(--ink-2);
+  font-weight: 550;
+  font-size: 14px;
+  white-space: nowrap;
+  transition: color 0.15s, border-color 0.2s;
+}
+.imp-tabs button svg {
+  width: 16px;
+  height: 16px;
+}
+.imp-tabs button:hover {
+  color: var(--ink);
+}
+.imp-tabs button.on {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+}
+.imp-pane {
+  display: grid;
+  gap: 16px;
+}
+.drop {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 48px 20px;
+  border: 1.5px dashed var(--line-2);
+  border-radius: 14px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+.drop:hover,
+.drop.over,
+.drop:focus-within {
+  border-color: var(--ink-3);
+  background: var(--bg-2);
+}
+.drop-sm {
+  padding: 28px 20px;
+}
+.drop-ic {
+  width: 28px;
+  height: 28px;
+  color: var(--ink-3);
+  margin-bottom: 6px;
+}
+.drop b {
+  font-weight: 600;
+}
+.drop span {
+  font-size: 13px;
+}
+.imp-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.imp-foot p {
+  font-size: 13px;
+  max-width: 62ch;
+}
+.imp-text {
+  height: auto;
+  padding: 12px;
+  line-height: 1.5;
+  resize: vertical;
+  font-size: 14px;
+}
+
+.imp-receipt {
+  display: grid;
+  grid-template-columns: minmax(220px, 340px) 1fr;
+  gap: 20px;
+  align-items: start;
+}
+@media (max-width: 860px) {
+  .imp-receipt {
+    grid-template-columns: 1fr;
+  }
+}
+.imp-photo {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  padding: 0;
+  background: var(--bg-2);
+  max-height: 640px;
+}
+@media (max-width: 860px) {
+  .imp-photo {
+    max-height: 260px;
+  }
+}
+.imp-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: top;
+}
+.imp-progress {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  display: grid;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  font-size: 13px;
+}
+.imp-progress .bar {
+  display: block;
+  height: 4px;
+  border-radius: 99px;
+  background: var(--bg-3);
+  overflow: hidden;
+}
+.imp-progress .bar span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.3s var(--ease);
+}
+.scanline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--accent);
+  opacity: 0.55;
+  animation: scan 2.4s ease-in-out infinite alternate;
+}
+@keyframes scan {
+  from {
+    top: 4%;
+  }
+  to {
+    top: 90%;
+  }
+}
+.imp-result {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+.imp-skeleton {
+  display: grid;
+  gap: 14px;
+  padding: 6px 0;
+}
+.imp-skeleton span {
+  height: 14px;
+  border-radius: 6px;
+  background: var(--bg-3);
+  animation: pulse 1.4s ease-in-out infinite;
+}
+@keyframes pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+.imp-sub {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-2);
+  margin-top: 4px;
+}
+.imp-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.imp-items li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(130px, 180px) 104px 32px;
+  gap: 8px;
+  align-items: center;
+}
+@media (max-width: 620px) {
+  .imp-items li {
+    grid-template-columns: minmax(0, 1fr) 96px 32px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--line);
+  }
+  .imp-items li .imp-cat {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+.imp-cat {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.imp-cat .cat-dot {
+  position: absolute;
+  left: 12px;
+  pointer-events: none;
+}
+.imp-cat .select {
+  padding-left: 28px;
+}
+.imp-amt {
+  text-align: right;
+}
+.imp-add {
+  justify-self: start;
+}
+.imp-sums {
+  margin: 4px 0 0;
+  display: grid;
+  gap: 6px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.imp-sums > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 13.5px;
+}
+.imp-sums dt {
+  color: var(--ink-2);
+}
+.imp-sums dd {
+  margin: 0;
+}
+.imp-total {
+  font-weight: 600;
+}
+.imp-total dt {
+  color: var(--ink);
+}
+.imp-total .input {
+  width: 120px;
+  text-align: right;
+  font-weight: 600;
+}
+.imp-warn {
+  font-size: 13px;
+  color: var(--warn);
+  background: var(--warn-soft);
+  padding: 10px 12px;
+  border-radius: 10px;
+}
+.imp-saveas ul {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: grid;
+}
+.imp-saveas li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+.imp-saveas li:first-child {
+  border-top: 0;
+}
+.imp-saveas li > span:not(.cat-dot) {
+  flex: 1;
+  display: grid;
+  min-width: 0;
+}
+.imp-saveas small {
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.imp-raw summary {
+  font-size: 13px;
+  color: var(--ink-3);
+  cursor: pointer;
+}
+.imp-raw pre {
+  margin: 8px 0 0;
+  padding: 12px;
+  max-height: 240px;
+  overflow: auto;
+  border-radius: 10px;
+  background: var(--bg-2);
+  font-family: ui-monospace, "SF Mono", Consolas, monospace;
+  font-size: 12px;
+  white-space: pre-wrap;
+}
+.imp-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.imp-map {
+  border: 0;
+  margin: 0;
+  padding: 14px 0 0;
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+}
+.imp-map legend {
+  float: left;
+  width: 100%;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.imp-review {
+  padding: 0;
+  overflow: hidden;
+}
+.imp-review-head,
+.imp-review-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  flex-wrap: wrap;
+  font-size: 13px;
+}
+.imp-review-head {
+  border-bottom: 1px solid var(--line);
+}
+.imp-review-foot {
+  border-top: 1px solid var(--line);
+  background: var(--bg-2);
+}
+.imp-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 550;
+}
+.imp-review input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent);
+}
+.imp-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.imp-rows li {
+  display: grid;
+  grid-template-columns: 16px 140px minmax(0, 1fr) minmax(140px, 190px) 150px;
+  gap: 10px;
+  align-items: center;
+  padding: 8px 18px;
+  border-top: 1px solid var(--line);
+  transition: opacity 0.2s;
+}
+.imp-rows li:first-child {
+  border-top: 0;
+}
+.imp-rows li.off {
+  opacity: 0.5;
+}
+.imp-rows .input,
+.imp-rows .select {
+  height: 36px;
+  font-size: 13.5px;
+}
+.imp-note {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.imp-note .badge {
+  flex: none;
+}
+.imp-money {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.imp-kind {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  color: var(--ink-2);
+}
+.imp-kind svg {
+  width: 14px;
+  height: 14px;
+}
+.imp-kind.in {
+  color: var(--good);
+  border-color: color-mix(in srgb, var(--good) 40%, var(--line));
+}
+@media (max-width: 860px) {
+  .imp-rows li {
+    grid-template-columns: 16px minmax(0, 1fr) 150px;
+    row-gap: 6px;
+  }
+  .imp-rows .imp-date {
+    grid-column: 2;
+  }
+  .imp-rows .imp-note {
+    grid-column: 2 / -1;
+    grid-row: 2;
+  }
+  .imp-rows .imp-cat {
+    grid-column: 2 / -1;
+    grid-row: 3;
+  }
+  .imp-rows .imp-money {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .imp-rows li > input[type="checkbox"] {
+    grid-row: 1 / span 3;
+    align-self: start;
+    margin-top: 10px;
+  }
+}

@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { CornerDownLeft, Languages, MessageCircle, Moon, Plus, Search, Settings } from "lucide-react";
+import { Camera, CornerDownLeft, FileSpreadsheet, Languages, MessageCircle, Moon, Plus, Search, Settings } from "lucide-react";
 import { NAV, useApp } from "./AppShell";
 import { useI18n } from "./I18nProvider";
 import { parseQuickAdd } from "@/lib/parse";
@@ -29,6 +29,8 @@ export function CommandPalette({ onClose, onAdd, onTheme, onLang }: { onClose: (
         return { id: n.href, label: t(n.key), group: t("palette.go"), icon: <I size={16} />, run: go(n.href) };
       }),
       { id: "/settings", label: t("nav.settings"), group: t("palette.go"), icon: <Settings size={16} />, run: go("/settings") },
+      { id: "scan", label: t("palette.scan"), group: t("palette.actions"), icon: <Camera size={16} />, run: go("/import?tab=receipt") },
+      { id: "csv", label: t("palette.import"), group: t("palette.actions"), icon: <FileSpreadsheet size={16} />, run: go("/import?tab=csv") },
       { id: "new", label: t("palette.newTx"), hint: "N", group: t("palette.actions"), icon: <Plus size={16} />, run: () => onAdd("") },
       { id: "theme", label: t("palette.toggleTheme"), group: t("palette.actions"), icon: <Moon size={16} />, run: () => (onTheme(), onClose()) },
       { id: "lang", label: t("palette.toggleLang"), group: t("palette.actions"), icon: <Languages size={16} />, run: () => (onLang(), onClose()) },

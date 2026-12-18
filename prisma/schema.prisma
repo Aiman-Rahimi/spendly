@@ -68,6 +68,8 @@ model Transaction {
   note        String
   date        DateTime @db.Date
   recurringId String?  @map("recurring_id")
+  /// Fingerprint of the statement line, receipt or message it was imported from.
+  importKey   String?  @map("import_key")
   createdAt   DateTime @default(now()) @map("created_at")
 
   user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
@@ -78,6 +80,8 @@ model Transaction {
   @@index([userId, categoryId, date])
   /// A bill is posted at most once per day, even if two requests race.
   @@unique([recurringId, date])
+  /// Importing the same file twice adds nothing.
+  @@unique([userId, importKey])
   @@map("transactions")
 }
 

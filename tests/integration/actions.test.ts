@@ -199,3 +199,31 @@ describe("settings and accounts", () => {
     expect(l.goals).toHaveLength(3);
   });
 });
+
+describe("importing", () => {
+  const row = (categoryId: string, extra = {}) => ({ kind: "EXPENSE" as const, amount: 23, currency: "MYR" as const, categoryId, note: "Grab", date: "2026-06-02", key: "csv:abc123", ...extra });
+
+  it("adds rows once, however many times the same file is imported", async () => {
+    const u = await makeUser();
+    as(u);
+    const rows = [row(u.cat.transport), row(u.cat.food, { key: "csv:def456", note: "Zus", amount: 5 }), row(u.cat.food, { key: undefined, note: "Lunch" })];
+    expect(await A.importTransactions(rows)).toEqual({ ok: true, added: 3, skipped: 0 });
+    expect(await A.knownImportKeys(["csv:abc123", "csv:def456", "csv:zzz"])).toEqual(expect.arrayContaining(["csv:abc123", "csv:def456"]));
+    expect(await A.importTransactions(rows.slice(0, 2))).toEqual({ ok: true, added: 0, skipped: 2 });
+    expect(await prisma.transaction.count({ where: { userId: u.user.id } })).toBe(3);
+  });
+
+  it("keeps import keys per account and refuses someone else's category", async () => {
+    const alice = await makeUser();
+    const bob = await makeUser();
+    as(alice);
+    await A.importTransactions([row(alice.cat.transport)]);
+    as(bob);
+    // The same statement line in Bob's account is his own, not a duplicate.
+    expect(await A.knownImportKeys(["csv:abc123"])).toEqual([]);
+    expect(await A.importTransactions([row(bob.cat.transport)])).toEqual({ ok: true, added: 1, skipped: 0 });
+    await expect(A.importTransactions([row(alice.cat.transport, { key: "csv:other1" })])).rejects.toThrow(/Unknown category/);
+    await expect(A.importTransactions([row(bob.cat.salary, { key: "csv:other2" })])).rejects.toThrow(/Unknown category/);
+    expect(await A.importTransactions([row(bob.cat.food, { key: "bad key!" })])).toEqual({ ok: false, error: "invalid" });
+  });
+});

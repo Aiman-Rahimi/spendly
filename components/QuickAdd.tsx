@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
-import { ArrowDownLeft, ArrowUpRight, CalendarDays, CornerDownLeft, Plus, Repeat, X } from "lucide-react";
+import { ArrowDownLeft, ArrowUpRight, CalendarDays, Camera, CornerDownLeft, Plus, Repeat, X } from "lucide-react";
+import Link from "next/link";
 import { useApp } from "./AppShell";
 import { useI18n } from "./I18nProvider";
 import { CatIcon } from "./Icon";
@@ -131,6 +132,9 @@ export function QuickAdd({ modal, initial = "", onClose }: { modal?: boolean; in
             maxLength={200}
           />
         </div>
+        <Link href="/import?tab=receipt" className="icon-btn qa-scan" aria-label={t("quick.scan")} title={t("quick.scan")} onClick={() => modal && onClose?.()}>
+          <Camera />
+        </Link>
         <button type="submit" className="btn btn-primary qa-save" disabled={busy || !text.trim()}>
           {busy ? <span className="spinner" /> : <CornerDownLeft aria-hidden />}
           <span>{t("quick.save")}</span>

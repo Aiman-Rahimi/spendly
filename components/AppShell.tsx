@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { signOut } from "next-auth/react";
 import {
-  LayoutDashboard, ListOrdered, Gauge, CalendarClock, Target, Lightbulb, MessageCircle, Settings, LogOut, Plus, Search, Moon, Sun, Languages, X,
+  LayoutDashboard, ListOrdered, Gauge, CalendarClock, Target, Lightbulb, MessageCircle, ScanLine, Settings, LogOut, Plus, Search, Moon, Sun, Languages, X,
 } from "lucide-react";
 import { useI18n } from "./I18nProvider";
 import { Logo } from "./Logo";
@@ -34,12 +34,15 @@ export const useApp = () => {
 export const NAV: { href: string; key: Key; icon: typeof LayoutDashboard }[] = [
   { href: "/dashboard", key: "nav.dashboard", icon: LayoutDashboard },
   { href: "/transactions", key: "nav.transactions", icon: ListOrdered },
+  { href: "/import", key: "nav.import", icon: ScanLine },
   { href: "/budgets", key: "nav.budgets", icon: Gauge },
   { href: "/bills", key: "nav.bills", icon: CalendarClock },
   { href: "/goals", key: "nav.goals", icon: Target },
   { href: "/insights", key: "nav.insights", icon: Lightbulb },
   { href: "/assistant", key: "nav.assistant", icon: MessageCircle },
 ];
+
+const navFor = (...hrefs: string[]) => hrefs.map((h) => NAV.find((n) => n.href === h)!);
 
 function useTheme(initial: string) {
   const [theme, setTheme] = useState(initial);
@@ -190,7 +193,7 @@ export function AppShell({
           <button type="button" className="tab-add" onClick={() => setAdding("")} aria-label={t("quick.title")}>
             <Plus aria-hidden />
           </button>
-          {[NAV[5], NAV[6]].map((n) => (
+          {navFor("/insights", "/assistant").map((n) => (
             <TabLink key={n.href} n={n} path={path} label={t(n.key)} />
           ))}
         </nav>
@@ -257,7 +260,7 @@ function MobileMore({ path, onPalette, onTheme, onLang }: { path: string; onPale
     <header className="mtop">
       <Logo href="/dashboard" />
       <div className="mtop-links">
-        {[NAV[2], NAV[3], NAV[4]].map((n) => {
+        {navFor("/budgets", "/bills", "/goals").map((n) => {
           const I = n.icon;
           return (
             <Link key={n.href} href={n.href} className={`icon-btn${path === n.href ? " on" : ""}`} aria-label={t(n.key)}>

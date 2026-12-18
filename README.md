@@ -13,11 +13,14 @@ English and Bahasa Melayu · light and dark themes · 14 currencies · works on 
 - **Bills and subscriptions.** A calendar of monthly bills, which post themselves on their due date. Spendly also spots payments that repeat at the same price and offers to track them as bills.
 - **Goals.** Savings jars with deposits, undo and a finish-date estimate.
 - **Insights and "Ask Spendly".** Plain-language notes on spending spikes, large payments, weekend habits and upcoming bills. You can also ask questions like "can I afford 300 on shoes?" or "berapa belanja makan bulan lepas?".
+- **Import in bulk.** Snap a receipt and Spendly reads every item, then saves it as one payment per category (groceries and medicine from the same shop become two). You can also paste payment messages from your bank or e-wallet, or load a CSV statement. You check every row before it is saved, and importing the same statement twice adds nothing.
 - **Multi-currency.** Every transaction keeps the amount you paid and its value in your home currency at that day's ECB rate. Changing your home currency re-expresses your whole history.
 - **Command palette** (Ctrl K), keyboard shortcuts, undo on delete and CSV export.
 - **Demo sandbox.** "Try the demo" creates a private, throwaway account with a year of realistic data. It is deleted after 24 hours.
 
 ### About the assistant
+
+Receipts are read **on your device** with [Tesseract.js](https://tesseract.projectnaptha.com/). The OCR engine and its English model are served from this app, and the photo is never uploaded.
 
 "Ask Spendly" and the insights are **rule-based**. They use intent matching and statistics computed from your own data. No AI service is called and no data leaves the app. Exchange rates come from the free [Frankfurter](https://frankfurter.dev) API (ECB reference rates). If that API cannot be reached, Spendly uses built-in rates.
 
@@ -62,6 +65,7 @@ lib/parse.ts     the quick-add parser
 lib/finance.ts   period totals, forecast, budget pace, goal estimates
 lib/insights.ts  insight rules and subscription detection
 lib/ask.ts       the question answerer
+lib/importing    receipt, message and CSV statement readers
 lib/i18n         English and Malay text
 prisma/          schema, migrations, demo seed
 tests/           unit and integration tests

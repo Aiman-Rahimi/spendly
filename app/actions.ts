@@ -178,6 +178,62 @@ export async function restoreTransaction(snapshot: string): Promise<Result> {
   return { ok: true };
 }
 
+const importRow = z.object({
+  kind: z.enum(["EXPENSE", "INCOME"]),
+  amount: money,
+  currency: z.enum(CURRENCY_CODES),
+  categoryId: z.string().min(1).max(40),
+  note: z.string().trim().max(120),
+  date: day,
+  key: z.string().regex(/^[a-z]{2,4}:[a-z0-9#]{1,40}$/).optional(),
+});
+export type ImportRowInput = z.infer<typeof importRow>;
+
+/** Which of these import keys this user already has, so the review can untick them. */
+export async function knownImportKeys(keys: string[]): Promise<string[]> {
+  const u = await me();
+  const list = keys.filter((k) => typeof k === "string" && k.length <= 48).slice(0, 2000);
+  if (!list.length) return [];
+  const rows = await prisma.transaction.findMany({ where: { userId: u.id, importKey: { in: list } }, select: { importKey: true } });
+  return rows.map((r) => r.importKey!).filter(Boolean);
+}
+
+/** Saves checked rows from a receipt, pasted messages or a statement. Rows already imported are skipped. */
+export async function importTransactions(raw: ImportRowInput[]): Promise<Result<{ added: number; skipped: number }>> {
+  const u = await me();
+  const parsed = z.array(importRow).min(1).max(1000).safeParse(raw);
+  if (!parsed.success) return { ok: false, error: "invalid" };
+  const rows = parsed.data;
+  const today = await getToday();
+  if (rows.some((r) => fromYmd(r.date).getTime() > today.getTime() + 366 * 86_400_000)) return { ok: false, error: "invalid" };
+  // Every category must be this user's, and of the right kind.
+  const ids = [...new Set(rows.map((r) => r.categoryId))];
+  const own = await prisma.category.findMany({ where: { userId: u.id, id: { in: ids } }, select: { id: true, kind: true } });
+  const kindOf = new Map(own.map((c) => [c.id, c.kind]));
+  if (rows.some((r) => kindOf.get(r.categoryId) !== r.kind)) throw new Error("Unknown category");
+  const fx = await getRates();
+  const res = await prisma.transaction.createMany({
+    data: rows.map((r) => {
+      const rate = rateBetween(r.currency, u.currency, fx.rates);
+      return {
+        userId: u.id,
+        kind: r.kind,
+        amount: r.amount,
+        currency: r.currency,
+        amountBase: round(r.amount * rate, u.currency),
+        rate,
+        categoryId: r.categoryId,
+        note: r.note,
+        date: fromYmd(r.date),
+        importKey: r.key ?? null,
+      };
+    }),
+    skipDuplicates: true,
+  });
+  refresh();
+  return { ok: true, added: res.count, skipped: rows.length - res.count };
+}
+
 export async function setBudget(categoryId: string, amount: number | null): Promise<Result> {
   const u = await me();
   await ownCategory(u.id, categoryId, "EXPENSE");

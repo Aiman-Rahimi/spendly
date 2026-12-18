@@ -305,7 +305,13 @@ export function ruleKeyword(note: string) {
 }
 
 /** The category a piece of text points to, for the assistant's questions. */
-export function findCategory(text: string, kind: KindName, categories?: UserCategory[]) {
-  const hit = scoreCategories(text, kind, { today: new Date(0), currency: "MYR", categories });
+export function findCategory(text: string, kind: KindName, categories?: UserCategory[], rules?: Rule[]) {
+  const hit = scoreCategories(text, kind, { today: new Date(0), currency: "MYR", categories, rules });
   return hit ? hit.id : null;
+}
+
+/** Like findCategory, with how strongly the text pointed there. */
+export function scoreCategory(text: string, kind: KindName, categories?: UserCategory[], rules?: Rule[]) {
+  const hit = scoreCategories(text, kind, { today: new Date(0), currency: "MYR", categories, rules });
+  return hit ? { id: hit.id, score: hit.score } : null;
 }
