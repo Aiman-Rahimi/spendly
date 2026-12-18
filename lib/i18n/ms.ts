@@ -479,4 +479,13 @@ export const ms: Record<keyof typeof en, string> = {
   "palette.import": "Import penyata bank",
   "imp.review.saved.one": "1 transaksi ditambah",
   "imp.review.save.one": "Tambah 1 transaksi",
+  "landing.nav.import": "Import",
+  "landing.imp.kicker": "Import",
+  "landing.imp.title": "Snap resit. Spendly susun.",
+  "landing.imp.body": "Ambil gambar dan setiap barang dibaca dan difailkan: barang dapur ke Barang dapur, Panadol ke Kesihatan. Atau tampal mesej pembayaran daripada bank atau e-dompet, atau muat naik penyata CSV. Anda semak setiap baris sebelum disimpan.",
+  "landing.imp.device": "Dibaca dalam peranti anda. Gambar tidak dimuat naik.",
+  "landing.imp.csv": "Spendly cari sendiri lajur tarikh, keterangan dan jumlah.",
+  "landing.imp.items": "{n} barang",
+  "landing.imp.match": "Sama dengan jumlah resit {amt}",
+  "landing.imp.item.one": "1 barang",
 };

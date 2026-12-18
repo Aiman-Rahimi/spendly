@@ -477,4 +477,13 @@ export const en = {
   "palette.import": "Import a bank statement",
   "imp.review.saved.one": "Added 1 transaction",
   "imp.review.save.one": "Add 1 transaction",
+  "landing.nav.import": "Import",
+  "landing.imp.kicker": "Import",
+  "landing.imp.title": "Snap a receipt. Spendly sorts it.",
+  "landing.imp.body": "Take a photo and every item is read and filed: the groceries under Groceries, the Panadol under Health. Or paste the payment messages from your bank or e-wallet, or load a CSV statement. You check every row before it is saved.",
+  "landing.imp.device": "Read on your device. The photo is never uploaded.",
+  "landing.imp.csv": "Spendly finds the date, description and amount columns itself.",
+  "landing.imp.items": "{n} items",
+  "landing.imp.match": "Adds up to the receipt total of {amt}",
+  "landing.imp.item.one": "1 item",
 };

@@ -7,6 +7,7 @@ import { CURRENCIES } from "@/lib/money";
 import { Logo } from "@/components/Logo";
 import { LangSwitch } from "@/components/LangSwitch";
 import { DemoButton } from "@/components/AuthForm";
+import { ImportShowcase } from "@/components/ImportShowcase";
 import { ChatLoop, Converter, ForecastArt, InsightReel, LiveDemo, Marquee } from "@/components/Landing";
 
 const PHRASES = [
@@ -74,6 +75,7 @@ export default async function Home() {
         <Logo href="/" />
         <nav className="land-links" aria-label="Spendly">
           <a href="#features">{t("landing.nav.features")}</a>
+          <a href="#import">{t("landing.nav.import")}</a>
           <a href="#assistant">{t("landing.nav.assistant")}</a>
           <a href="#currencies">{t("landing.nav.currencies")}</a>
         </nav>
@@ -116,6 +118,15 @@ export default async function Home() {
           <Marquee items={PHRASES} />
         </section>
 
+
+        <section className="feat feat-wide" id="import">
+          <div className="feat-copy" data-reveal>
+            <p className="kicker">{t("landing.imp.kicker")}</p>
+            <h2>{t("landing.imp.title")}</h2>
+            <p>{t("landing.imp.body")}</p>
+          </div>
+          <ImportShowcase />
+        </section>
 
         <section className="feat" id="features">
           <div className="feat-copy" data-reveal>
