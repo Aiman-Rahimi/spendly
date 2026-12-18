@@ -1,278 +1,72 @@
-# Spendly — Complete Setup & Run Guide
+# ◆ Spendly
 
-## ✅ What Was Fixed
+A personal finance app for people who spend in more than one currency. Type a payment the way you would say it, such as `nasi lemak 8.50 semalam` or `¥1280 ramen in Shibuya`, and Spendly works out the amount, currency, category and date. It then tells you how much you can safely spend today.
 
-### Backend Issues Fixed
-| Issue | Fix Applied |
+English and Bahasa Melayu · light and dark themes · 14 currencies · works on phones.
+
+## What it does
+
+- **Quick add in plain words.** It understands English and Malay, more than 480 shop and brand words, dates like "last friday", "kelmarin" or "2 dec", and repeating payments ("netflix 54.90 monthly"). When you correct a category, it learns that word for next time.
+- **Safe to spend.** This is expected income minus what you have spent, the bills still to come and your savings plan, spread over the days left in the month.
+- **Cashflow forecast.** A month-end projection based on your recent daily spending and your scheduled bills, shown against last month.
+- **Budgets with pace.** Each budget shows whether you are on track, getting close or likely to go over, and on which day.
+- **Bills and subscriptions.** A calendar of monthly bills, which post themselves on their due date. Spendly also spots payments that repeat at the same price and offers to track them as bills.
+- **Goals.** Savings jars with deposits, undo and a finish-date estimate.
+- **Insights and "Ask Spendly".** Plain-language notes on spending spikes, large payments, weekend habits and upcoming bills. You can also ask questions like "can I afford 300 on shoes?" or "berapa belanja makan bulan lepas?".
+- **Import in bulk.** Snap a receipt and Spendly reads every item, then saves it as one payment per category (groceries and medicine from the same shop become two). You can also paste payment messages from your bank or e-wallet, or load a CSV statement. You check every row before it is saved, and importing the same statement twice adds nothing.
+- **Multi-currency.** Every transaction keeps the amount you paid and its value in your home currency at that day's ECB rate. Changing your home currency re-expresses your whole history.
+- **Command palette** (Ctrl K), keyboard shortcuts, undo on delete and CSV export.
+- **Demo sandbox.** "Try the demo" creates a private, throwaway account with a year of realistic data. It is deleted after 24 hours.
+
+### About the assistant
+
+Receipts are read **on your device** with [Tesseract.js](https://tesseract.projectnaptha.com/). The OCR engine and its English model are served from this app, and the photo is never uploaded.
+
+"Ask Spendly" and the insights are **rule-based**. They use intent matching and statistics computed from your own data. No AI service is called and no data leaves the app. Exchange rates come from the free [Frankfurter](https://frankfurter.dev) API (ECB reference rates). If that API cannot be reached, Spendly uses built-in rates.
+
+## Stack
+
+| Layer | Choice |
 |---|---|
-| `AuthController` missing `/api/auth/login` endpoint | Added full login endpoint returning `{id, name, email}` |
-| `BudgetController` fully commented out | Uncommented and rewritten; supports both `userId` param (Dashboard) and `email` header (Budgets page) |
-| `ExpenseController` fully commented out | Uncommented and rewritten; handles CRUD under `/api/budgets/{id}/expenses` |
-| `ExpenseManagementController` fully commented out | Uncommented and rewritten for `/api/expenses` flat endpoints |
-| `UserRepository.findByEmail` returned `User` not `Optional<User>` | Fixed to `Optional<User>` throughout |
-| `SecurityConfig` blocked all non-auth routes | Changed to `permitAll()` — auth is done via `email` header |
-| Two conflicting CORS configs (`CorsConfig` + `WebConfig`) | Removed `WebConfig`, kept single `CorsConfig` with correct headers |
-| `@CrossOrigin(origins = "http://localhost:5173")` on AuthController | Removed — CORS handled globally by filter |
-| `User.password` exposed in JSON responses | Added `@JsonIgnore` on password field |
-| Spring Boot version `3.4.5` (may not match Java 17 on some systems) | Downgraded to stable `3.2.5` |
-| Duplicate `same-site` / `allow-credentials` properties in `application.properties` | Cleaned up; removed session cookie config (stateless API) |
+| App | Next.js 16 (App Router, Server Actions), React 19, TypeScript |
+| Data | PostgreSQL with Prisma |
+| Auth | NextAuth (email and password, bcrypt, JWT sessions), with sign-in rate limiting |
+| Charts | Recharts plus hand-built SVG (heatmap, rings, jars) |
+| Validation | Zod on every server action |
+| Tests | Vitest: unit tests, plus integration tests against a real database |
 
-### Frontend Issues Fixed
-| Issue | Fix Applied |
-|---|---|
-| `ProtectedRoute` checked `localStorage.token` (never set) | Changed to check `localStorage.userId` |
-| Routes were not protected at all | Wrapped all post-login routes with `ProtectedRoute` |
-| `Budgets.jsx` used hardcoded `http://localhost:8080/api/budgets` | Changed to relative `/api/budgets` via axios instance |
-| `Expenses.jsx` used hardcoded full URLs | Changed to relative paths |
-| `AllExpenses.jsx` used hardcoded full URLs | Changed to relative paths |
-| `AddExpenseForm.jsx` used hardcoded full URL | Changed to relative path |
-| `CreateBudgetForm.jsx` sent `userId` as string | Fixed to `parseInt(userId, 10)` |
-| `Profile.jsx` fetched `/users/{id}` (missing `/api` prefix) | Fixed to `/api/users/{id}` |
-| Two axios instances (`utils/axios.js` and `api.js`) with conflicting configs | Deleted `api.js`; single `utils/axios.js` with `baseURL: http://localhost:8080` |
-| Firebase imported in `Login.jsx` (optional Google auth breaks if unconfigured) | Removed Firebase dependency from Login; clean email/password only |
-| `firebase` package in dependencies (unneeded, adds 500KB+) | Removed from `package.json` |
-| `<Toaster />` not included in `App.jsx` | Added `react-hot-toast` Toaster to `App.jsx` |
+Every server action reads the user from the session and checks that the rows it touches belong to that user. The integration tests confirm that one account cannot read or change another account's data.
 
----
+## Run it locally
 
-## 📋 Prerequisites
-
-### Required Software
-| Software | Version | Download |
-|---|---|---|
-| Java (JDK) | **17** (LTS) | https://adoptium.net/ |
-| Maven | 3.8+ | https://maven.apache.org/ (or use `./mvnw`) |
-| Node.js | 18+ | https://nodejs.org/ |
-| npm | 9+ | Bundled with Node.js |
-| PostgreSQL | 14+ | https://www.postgresql.org/download/ |
-
-### Verify your Java version
-```bash
-java -version
-# Must output: openjdk version "17.x.x" or similar
-```
-
-If you have multiple Java versions, set `JAVA_HOME`:
-```bash
-# macOS (Homebrew)
-export JAVA_HOME=$(/usr/libexec/java_home -v 17)
-
-# Linux
-export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
-export PATH=$JAVA_HOME/bin:$PATH
-
-# Windows (PowerShell)
-$env:JAVA_HOME = "C:\Program Files\Eclipse Adoptium\jdk-17..."
-```
-
----
-
-## 🗄️ Step 1: Set Up PostgreSQL Database
-
-### Option A — Using psql CLI
-```sql
-psql -U postgres
-
-CREATE DATABASE expense_tracker;
-\q
-```
-
-### Option B — Using pgAdmin
-1. Open pgAdmin → right-click "Databases" → Create → Database
-2. Name: `expense_tracker`
-3. Save
-
-### Verify connection settings
-The backend expects (edit `application.properties` if yours differ):
-```
-Host:     localhost
-Port:     5432
-Database: expense_tracker
-Username: postgres
-Password: 1234
-```
-
-If your PostgreSQL password is different, update:
-```
-backend/src/main/resources/application.properties
-```
-Change this line:
-```properties
-spring.datasource.password=YOUR_ACTUAL_PASSWORD
-```
-
----
-
-## 🚀 Step 2: Run the Backend
+You need Node 22 and a PostgreSQL database.
 
 ```bash
-cd backend
-
-# First time — download dependencies and build
-mvn clean install -DskipTests
-
-# Start the server
-mvn spring-boot:run
-```
-
-**Expected output:**
-```
-Tomcat started on port(s): 8080 (http)
-Started ExpensetrackerApplication in X.XXX seconds
-```
-
-**Hibernate will auto-create tables** (`ddl-auto=update`):
-- `users`
-- `budgets`
-- `expenses`
-
-### Test the backend is alive:
-```bash
-curl http://localhost:8080/api/auth/register \
-  -X POST \
-  -H "Content-Type: application/json" \
-  -d '{"name":"Test User","email":"test@test.com","password":"123456"}'
-
-# Expected response:
-# {"id":1,"name":"Test User","email":"test@test.com"}
-```
-
----
-
-## 🌐 Step 3: Run the Frontend
-
-Open a **new terminal window**:
-
-```bash
-cd frontend
-
+cp .env.example .env            # then set DATABASE_URL and NEXTAUTH_SECRET
 npm install
-
-npm start
+npm run db:deploy               # create the tables
+npm run db:seed                 # optional: demo@spendly.app / demo1234
+npm run dev                     # http://localhost:3200
 ```
 
-The browser will open at **http://localhost:3000**
+Tests need a separate database whose name contains `test`:
 
----
-
-## 🔐 Step 4: Create Your Account & Log In
-
-1. Go to **http://localhost:3000/register**
-2. Enter your name, email, and password (min 6 characters)
-3. You'll be redirected to `/login`
-4. Log in with your credentials
-5. You're on the Dashboard 🎉
-
----
-
-## 🗂️ Project Structure (Fixed)
-
-```
-spendly-fixed/
-├── backend/                          # Spring Boot
-│   ├── pom.xml
-│   └── src/main/java/com/rahimi/expensetracker/
-│       ├── ExpensetrackerApplication.java
-│       ├── config/
-│       │   └── CorsConfig.java       # Single CORS config (WebConfig removed)
-│       ├── controller/
-│       │   ├── AuthController.java   # POST /api/auth/register, /api/auth/login
-│       │   ├── BudgetController.java # GET/POST/DELETE /api/budgets
-│       │   ├── ExpenseController.java       # CRUD /api/budgets/{id}/expenses
-│       │   ├── ExpenseManagementController.java  # GET/DELETE /api/expenses
-│       │   └── UserController.java   # GET/PUT /api/users/{id}
-│       ├── dto/
-│       │   └── LoginRequest.java
-│       ├── model/
-│       │   ├── User.java             # @JsonIgnore on password
-│       │   ├── Budget.java
-│       │   └── Expense.java
-│       ├── repository/
-│       │   ├── UserRepository.java   # findByEmail returns Optional<User>
-│       │   ├── BudgetRepository.java
-│       │   └── ExpenseRepository.java
-│       ├── security/
-│       │   └── SecurityConfig.java   # permitAll() — stateless API
-│       └── service/
-│           └── UserService.java      # register + login with BCrypt
-│
-└── frontend/                         # React
-    ├── package.json                  # firebase removed
-    ├── public/
-    │   ├── index.html
-    │   └── ...
-    └── src/
-        ├── App.jsx                   # ProtectedRoute on all auth pages + Toaster
-        ├── utils/
-        │   └── axios.js              # Single instance: baseURL=http://localhost:8080
-        ├── components/
-        │   ├── ProtectedRoute.jsx    # Checks localStorage.userId
-        │   ├── CreateBudgetForm.jsx  # Uses userId, relative URL
-        │   ├── AddExpenseForm.jsx    # Uses relative URL + email header
-        │   └── ...
-        └── pages/
-            ├── Login.jsx             # Clean email/password, no Firebase
-            ├── Register.jsx
-            ├── Dashboard.jsx         # Uses ?userId= param
-            ├── Budgets.jsx           # Uses email header, relative URL
-            ├── Expenses.jsx          # Uses email header, relative URL
-            ├── AllExpenses.jsx       # Uses email header, relative URL
-            └── Profile.jsx           # Fixed /api/users/{id} path
-```
-
----
-
-## 🌐 API Reference
-
-| Method | URL | Auth | Description |
-|---|---|---|---|
-| POST | `/api/auth/register` | None | Create account |
-| POST | `/api/auth/login` | None | Login, returns `{id, name, email}` |
-| GET | `/api/budgets?userId=1` | — | Get budgets (Dashboard) |
-| GET | `/api/budgets` | `email` header | Get budgets (Budgets page) |
-| POST | `/api/budgets` | Body `userId` | Create budget |
-| GET | `/api/budgets/{id}` | `email` header | Get single budget |
-| DELETE | `/api/budgets/{id}` | `email` header | Delete budget |
-| GET | `/api/budgets/{id}/expenses` | `email` header | Get expenses for budget |
-| POST | `/api/budgets/{id}/expenses` | `email` header | Add expense |
-| DELETE | `/api/budgets/{id}/expenses/{expId}` | `email` header | Delete expense |
-| GET | `/api/expenses` | `email` header | All expenses for user |
-| DELETE | `/api/expenses/{id}` | `email` header | Delete expense |
-| GET | `/api/users/{id}` | — | Get user profile |
-| PUT | `/api/users/{id}` | — | Update user profile |
-
----
-
-## 🐛 Troubleshooting
-
-### Backend won't start — `java.lang.UnsupportedClassVersionError`
-Your Java is too old. Run `java -version` and install JDK 17.
-
-### Backend won't start — `Connection to localhost:5432 refused`
-PostgreSQL is not running.
-- **macOS**: `brew services start postgresql@14`
-- **Linux**: `sudo systemctl start postgresql`
-- **Windows**: Open Services → start "postgresql-x64-14"
-
-### Backend won't start — `password authentication failed`
-Wrong DB password. Edit `backend/src/main/resources/application.properties`:
-```properties
-spring.datasource.password=YOUR_POSTGRES_PASSWORD
-```
-
-### Frontend — `ERR_CONNECTION_REFUSED` on API calls
-The backend is not running. Start it first with `mvn spring-boot:run`.
-
-### Frontend — `npm install` fails with peer dependency errors
 ```bash
-npm install --legacy-peer-deps
+TEST_DATABASE_URL=postgresql://user:pass@localhost:5432/spendly_test npm test
 ```
 
-### CORS errors in browser console
-Make sure:
-1. Backend is running on port **8080**
-2. Frontend is running on port **3000**
-3. You're not hitting the backend from a different port
+## Project layout
 
-### Login returns 401 even with correct credentials
-The user doesn't exist yet. Register first at `/register`.
+```
+app/(public)     landing, sign in, register
+app/(app)        dashboard, transactions, budgets, bills, goals, insights, assistant, settings
+app/actions.ts   all server actions
+lib/parse.ts     the quick-add parser
+lib/finance.ts   period totals, forecast, budget pace, goal estimates
+lib/insights.ts  insight rules and subscription detection
+lib/ask.ts       the question answerer
+lib/importing    receipt, message and CSV statement readers
+lib/i18n         English and Malay text
+prisma/          schema, migrations, demo seed
+tests/           unit and integration tests
+```
