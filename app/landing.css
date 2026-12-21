@@ -245,7 +245,7 @@
   padding: 8px 6px;
   border-radius: 12px;
 }
-.demo-list li.drop {
+.demo-list li.landed {
   animation: drop 0.7s var(--spring), flash 1.8s var(--ease);
 }
 @keyframes drop {

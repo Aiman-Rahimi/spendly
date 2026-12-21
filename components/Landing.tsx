@@ -216,7 +216,7 @@ export function LiveDemo() {
           {rows.map((r) => {
             const m = catMeta(r.key ?? (r.kind === "INCOME" ? "other_income" : "other"));
             return (
-              <li key={r.id} className={r.id === fresh ? "drop" : ""}>
+              <li key={r.id} className={r.id === fresh ? "landed" : ""}>
                 <Monogram name={r.note} color={m.color} size={34} />
                 <span className="txl-main">
                   <b>{r.note}</b>
